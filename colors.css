@@ -1,0 +1,29 @@
+:vars {
+    --background: #150d16;
+    --foreground: #f5dbc4;
+    --color0: #010101;
+    --color1: #30b7da;
+    --color2: #5acae1;
+    --color3:#5ee2d8;
+    --color4:#7fe8d4;
+    --color5:#edd39c;
+    --color6:#92daeb;
+    --color7:#e3e5e2;
+    --color8:#9ea09e;
+    --color9:#30b7da;
+    --color10:#5acae1;
+    --color11:#5ee2d8;
+    --color12:#7fe8d4;
+    --color13:#edd39c;
+    --color14:#92daeb;
+    --color15:#e3e5e2;
+    --window-bg: alpha(var(--background), 0.5);
+    /*--module-bg: alpha(var(--color0), 0.6);*/
+    --module-bg: var(--color0);
+    --border-color: var(--color11);
+    --ws-active: var(--color9);
+    --ws-inactive: var(--color3);
+    --ws-empty: var(--color8);
+    --ws-hover: var(--color1);
+    --ws-urgent: var(--color12);
+}

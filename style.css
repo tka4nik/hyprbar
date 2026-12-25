@@ -1,0 +1,118 @@
+@import url("./colors.css");
+
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-weight: 900;
+  font-size: 16px;
+  background: transparent;
+  border-radius: 100px;
+}
+
+#bar {
+    /*padding: 4px;*/
+    border: solid 0px;
+    border-color: var(--border-color);
+    background-color: var(--window-bg);
+    min-height: 34px;
+}
+
+.sep {
+  padding: 10px;
+}
+
+#workspaces {
+    padding: 10px;
+    /*margin: 0px 13px;*/ /* Move workspaces away from the edge of the bar */
+    min-width: 0px;
+    background-color: var(--module-bg);
+}
+
+#workspaces>button {
+    padding: 0px 6px;
+    margin: 1px 4px;
+    transition: padding 0.1s steps(8);
+    background-color: var(--ws-inactive);
+}
+
+#workspaces>button>label {
+    font-size: 0px;
+}
+
+#workspaces>button:hover {
+    background-color: var(--ws-hover);
+}
+
+#workspaces>button.urgent {
+    background-color: var(--ws-urgent);
+}
+
+#workspaces>button.active {
+    padding: 0px 22px;
+    background-color: var(--ws-active);
+}
+
+#workspaces>button.empty {
+    background-color: var(--ws-empty);
+}
+
+#center-box {
+    background-color: var(--module-bg);
+    padding: 0px 120px;
+}
+
+#clock label {
+  font-size: 16px;
+  background: transparent;
+  color: var(--color7);
+  margin: 3px;
+}
+
+#right-box {
+    /*background-color: var(--module-bg);*/
+    /*padding: 0px 10px;*/
+}
+
+#language_box {
+    background-color: var(--module-bg);
+    /*padding: 0px 7px;*/
+    min-width: 35px;
+}
+
+#language {
+    background-color: var(--color5);
+    margin: 3px;
+    padding: 0px 5px;
+    color: var(--module-bg);
+}
+
+#system-status {
+    background-color: var(--module-bg);
+    padding: 0px 5px;
+    /*margin: 3px 0px; !* separation from the borders *!*/
+}
+
+#filler {
+    background-color: var(--module-bg);
+    padding: 7px;
+}
+
+#cpu-progress-bar,
+#ram-progress-bar {
+    color: transparent;
+    background-color: transparent;
+    /*margin: 20px;*/
+}
+
+#cpu-progress-bar {
+    border: solid 0px var(--color9);
+}
+
+#ram-progress-bar {
+    border: solid 0px var(--border-color);
+}
+
+#logout {
+  margin-right: 15px;
+  color: white;
+}
