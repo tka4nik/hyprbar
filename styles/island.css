@@ -1,0 +1,11 @@
+:vars {
+    --wave: var(--accent);
+}
+
+#island-window {
+    background-color: transparent;
+}
+
+#island-time {
+    font-feature-settings: "tnum"; /* digits of equal width: no jitter */
+}

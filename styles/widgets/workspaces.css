@@ -1,0 +1,13 @@
+/* The switcher is drawn in widgets/workspaces.py, using these colours.
+   They must be opaque; blend with mix() instead of alpha(). */
+:vars {
+    --ws-active: var(--accent);
+    --ws-occupied: mix(var(--wal-background), var(--wal-foreground), 0.75);
+    --ws-empty: mix(var(--wal-background), var(--wal-foreground), 0.28);
+    --ws-hover: var(--wal-foreground);
+    --ws-urgent: var(--urgent);
+}
+
+#workspaces {
+    padding: 0 6px;
+}

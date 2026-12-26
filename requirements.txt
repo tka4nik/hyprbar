@@ -1,0 +1,2 @@
+fabric @ git+https://github.com/Fabric-Development/fabric.git@45bdff8eaea6beb49ce0fdab3ebb2c30ac05be2f
+psutil

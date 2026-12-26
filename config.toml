@@ -1,0 +1,30 @@
+# Saving this file restarts the bar. If it has a mistake, the bar keeps running
+# as it was and logs what is wrong.
+
+[bar]
+left = ["workspaces"]
+center = []            # the island floats here
+right = []
+
+height = 34
+margin = [5, 5, 0, 5]  # top, right, bottom, left
+spacing = 6            # between widgets
+
+# The island in the middle: time, and a waveform while sound is playing.
+# Remove this section to turn it off.
+[island]
+time_format = "%a %d %b  %H:%M"
+waveform = "both"      # "both", "left" or "right" of the time
+bars = 9               # per side
+silence_delay = 2      # seconds of silence before the waveform goes away
+
+# Options per widget, in a section named [widgets.<name>].
+
+[widgets.workspaces]
+persistent = 4         # always show this many, even when empty
+dot_size = 11
+pill_width = 50        # the active workspace
+gap = 20 # between dots
+
+[widgets.clock]
+formats = ["%a %d %b  %H:%M", "%H:%M:%S"]  # click the clock to cycle

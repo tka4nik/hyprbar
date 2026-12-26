@@ -1,0 +1,33 @@
+/* Semantic colours. Widgets use only these, never --wal-* directly. */
+:vars {
+    --bg: alpha(mix(var(--wal-background), black, 0.45), 0.92);
+    --surface: alpha(var(--wal-foreground), 0.07);
+    --surface-hover: alpha(var(--wal-foreground), 0.14);
+    --text: var(--wal-foreground);
+    --text-dim: alpha(var(--wal-foreground), 0.5);
+    --accent: var(--wal-accent);
+    --on-accent: mix(var(--wal-background), black, 0.45);
+    --urgent: var(--wal-accent2);
+}
+
+* {
+    all: unset;
+    font-family: "Adwaita Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#bar {
+    background-color: var(--bg);
+    border-radius: 10px;
+    padding: 0 4px;
+}
+
+/* Every widget in the bar */
+.widget {
+    background-color: var(--surface);
+    border-radius: 8px;
+    margin: 4px 0;
+    padding: 0 10px;
+}
