@@ -21,84 +21,30 @@ python3 -m venv --system-site-packages .venv   # uses Fedora's PyGObject
 ./ctl.sh island   # expand/collapse the music player
 ```
 
-What happens when a file changes:
-
-| Changed | Effect |
-|---|---|
-| `styles/**/*.css`, pywal colours | Applied live. Invalid CSS keeps the previous style |
-| `config.toml` | The bar restarts. An invalid file is logged and ignored |
-| `hyprbar/**/*.py` | The bar restarts, with `--dev` only |
-
-## Configuration
-
-`config.toml` has a `[bar]` section and one optional section per widget.
-
-| `[bar]` option | Meaning |
-|---|---|
-| `left`, `center`, `right` | Widget names, in order |
-| `height` | Minimum height in pixels |
-| `margin` | `[top, right, bottom, left]` in pixels |
-| `spacing` | Gap between widgets in pixels |
-
-The `[island]` section turns on the island: the time, floating over the middle of
-the bar, with a waveform while sound is playing (needs `cava`, `pactl` and `pw-dump`).
-
-| `[island]` option | Meaning |
-|---|---|
-| `time_format` | A strftime format |
-| `waveform` | `"both"`, `"left"`, `"right"` of the time, or `"off"` to show only the time |
-| `bars` | Number of bars per side |
-| `silence_delay` | Seconds of silence before the waveform goes away |
-| `audio_source` | cava's source. `"auto"` follows the default output |
-| `fps` | Waveform frames per second. Lower saves CPU but is choppier |
-
-Clicking the island (or `./ctl.sh island`, or a keybind to that action) expands it
-into a music player. The player reads the active MPRIS player through `playerctl`.
-
-| `[player]` option | Meaning |
-|---|---|
-| `show_album_art` | Show the cover art (`true`) or only text and controls (`false`) |
-
-| Widget | Options |
-|---|---|
-| `workspaces` | `persistent`: how many to always show. `dot_size`, `pill_width`, `gap` in pixels. `invert_scroll` |
-| `clock` | `formats`: list of [strftime](https://docs.python.org/3/library/time.html#time.strftime) formats, clicking cycles through them. `interval` in ms |
-
-## Adding a widget
-
-1. Create a file in `hyprbar/widgets/`. It is found automatically.
-
-   ```python
-   from fabric.widgets.label import Label
-
-   from hyprbar.registry import widget
+<br><br><br><img width="1920" height="1034" alt="2026-12-26-210348_hyprshot" src="https://github.com/user-attachments/assets/ed329992-75be-4316-bd30-88ada970ad9c" /><br><br><br>
 
 
-   @widget("hello")
-   class Hello(Label):
-       def __init__(self, text: str = "hello"):
-           super().__init__(label=text)
-   ```
 
-2. Add it to `config.toml`. The named `__init__` parameters are its options.
+<img width="1920" height="1033" alt="2026-12-26-210359_hyprshot" src="https://github.com/user-attachments/assets/18720eab-ce5f-4dbd-b7dc-ebaf32658da0" /><br><br><br>
 
-   ```toml
-   [bar]
-   right = ["hello"]
 
-   [widgets.hello]
-   text = "hi"
-   ```
+<img width="1920" height="1036" alt="2026-12-26-210337_hyprshot" src="https://github.com/user-attachments/assets/d7352794-54bc-4ecf-88b2-5356bc332624" /><br><br><br>
 
-3. Optionally style it in `styles/widgets/hello.css`, as `#hello`.
 
-A widget that fails is logged and left out; the rest of the bar still loads.
+<img width="1920" height="1033" alt="2026-12-26-210419_hyprshot" src="https://github.com/user-attachments/assets/075acf36-799f-47a2-8f87-c9a989a7efa7" /><br><br><br>
 
-Conventions:
 
-- Use the semantic colours at the top of `styles/base.css` (`--text`, `--accent`...),
-  not `--wal-*`.
-- Animate custom drawing with `Spring` and `Animator` from `hyprbar/animation.py`.
-- Data that more than one widget needs belongs in `hyprbar/services/`.
-- To make something callable from a keybind, decorate a function with
-  `@Application.action("name")`.
+<img width="1920" height="1034" alt="2026-12-26-210451_hyprshot" src="https://github.com/user-attachments/assets/f317cb30-21a6-4627-b896-bf5168b48642" /><br><br><br>
+
+
+<img width="1920" height="1080" alt="2026-12-26-210510_hyprshot" src="https://github.com/user-attachments/assets/64b8f375-d311-4b33-b0d2-0ddcbc088adf" /><br><br><br>
+
+
+<img width="1920" height="1080" alt="2026-12-26-210518_hyprshot" src="https://github.com/user-attachments/assets/877f18bc-05e3-49df-83ab-b208a1713f03" /><br><br><br>
+
+
+<img width="1652" height="101" alt="2026-12-26-032148_hyprshot" src="https://github.com/user-attachments/assets/5da62684-f632-4e1d-bd90-4e231ab43d15" />
+
+<img width="1920" height="1036" alt="2026-12-26-210216_hyprshot" src="https://github.com/user-attachments/assets/8779754d-b6da-4fe1-b12f-ba09883aec7f" />
+
+<img width="1920" height="1036" alt="2026-12-26-210325_hyprshot" src="https://github.com/user-attachments/assets/6391108a-a542-4311-8976-5f6a77f511b7" />
