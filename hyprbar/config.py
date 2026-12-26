@@ -87,9 +87,21 @@ class IslandConfig:
 
 
 @dataclass(frozen=True)
+class PlayerConfig:
+    show_album_art: bool = True
+
+    def __post_init__(self):
+        _require(
+            isinstance(self.show_album_art, bool),
+            "[player] show_album_art must be true or false",
+        )
+
+
+@dataclass(frozen=True)
 class Config:
     bar: BarConfig
     island: IslandConfig | None  # None when there is no [island] section
+    player: PlayerConfig
     widgets: dict[str, dict[str, Any]]
 
 
@@ -108,7 +120,7 @@ def load_config(path: Path = CONFIG_FILE) -> Config:
     except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as e:
         raise ConfigError(f"can't read {path}: {e}") from e
 
-    unknown = data.keys() - {"bar", "island", "widgets"}
+    unknown = data.keys() - {"bar", "island", "player", "widgets"}
     _require(not unknown, f"unknown section(s): {', '.join(sorted(unknown))}")
 
     widgets = data.get("widgets", {})
@@ -120,5 +132,6 @@ def load_config(path: Path = CONFIG_FILE) -> Config:
     return Config(
         bar=_section(data, "bar", BarConfig),
         island=_section(data, "island", IslandConfig) if "island" in data else None,
+        player=_section(data, "player", PlayerConfig),
         widgets=widgets,
     )

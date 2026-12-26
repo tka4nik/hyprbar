@@ -17,7 +17,8 @@ python3 -m venv --system-site-packages .venv   # uses Fedora's PyGObject
 ./run.sh          # normal
 ./run.sh --dev    # debug logging, restarts when a .py file changes
 ./ctl.sh          # list actions
-./ctl.sh reload   # call an action, e.g. from a Hyprland keybind
+./ctl.sh reload   # restart (call an action, e.g. from a Hyprland keybind)
+./ctl.sh island   # expand/collapse the music player
 ```
 
 What happens when a file changes:
@@ -50,6 +51,13 @@ the bar, with a waveform while sound is playing (needs `cava`, `pactl` and `pw-d
 | `silence_delay` | Seconds of silence before the waveform goes away |
 | `audio_source` | cava's source. `"auto"` follows the default output |
 | `fps` | Waveform frames per second. Lower saves CPU but is choppier |
+
+Clicking the island (or `./ctl.sh island`, or a keybind to that action) expands it
+into a music player. The player reads the active MPRIS player through `playerctl`.
+
+| `[player]` option | Meaning |
+|---|---|
+| `show_album_art` | Show the cover art (`true`) or only text and controls (`false`) |
 
 | Widget | Options |
 |---|---|

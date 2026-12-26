@@ -19,6 +19,10 @@ bars = 9               # per side
 silence_delay = 2      # seconds of silence before the waveform goes away
 fps = 60               # frames per second; lower = less CPU, choppier
 
+# The player that opens when the island is clicked (or ./ctl.sh island).
+[player]
+show_album_art = true   # hide the cover art to show only text and controls
+
 # Options per widget, in a section named [widgets.<name>].
 
 [widgets.workspaces]
