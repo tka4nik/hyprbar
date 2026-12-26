@@ -1,0 +1,48 @@
+/* The expanded player body. The bars and seek line are drawn in
+   windows/island.py using these colours. The card supplies the background,
+   so the body itself is transparent. */
+
+:vars {
+    --wave-backdrop: var(--accent);
+    --seek-track: var(--surface-hover);
+    --seek-fill: var(--accent);
+}
+
+#player {
+    background-color: transparent;
+}
+
+#player-content {
+    padding: 20px 28px 24px;
+}
+
+#player-art {
+    border-radius: 12px;
+}
+
+#player-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#player-artist {
+    color: var(--text-dim);
+    font-size: 13px;
+}
+
+#player-time {
+    color: var(--text-dim);
+    font-size: 12px;
+    font-feature-settings: "tnum";
+}
+
+#player-button {
+    padding: 8px;
+    border-radius: 99px;
+    color: var(--text);
+}
+
+#player-button:hover {
+    background-color: var(--surface-hover);
+    color: var(--accent);
+}
