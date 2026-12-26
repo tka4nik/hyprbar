@@ -20,8 +20,12 @@ python3 -m venv --system-site-packages .venv   # uses Fedora's PyGObject
 ./ctl.sh reload   # restart (call an action, e.g. from a Hyprland keybind)
 ./ctl.sh island   # expand/collapse the music player
 ```
+<br><br><br>
+<img width="1920" height="1036" alt="2026-12-26-210325_hyprshot" src="https://github.com/user-attachments/assets/6391108a-a542-4311-8976-5f6a77f511b7" />
+<br><br><br>
 
-<br><br><br><img width="1920" height="1034" alt="2026-12-26-210348_hyprshot" src="https://github.com/user-attachments/assets/ed329992-75be-4316-bd30-88ada970ad9c" /><br><br><br>
+
+<img width="1920" height="1034" alt="2026-12-26-210348_hyprshot" src="https://github.com/user-attachments/assets/ed329992-75be-4316-bd30-88ada970ad9c" /><br><br><br>
 
 
 
@@ -46,4 +50,3 @@ python3 -m venv --system-site-packages .venv   # uses Fedora's PyGObject
 <img width="1920" height="1036" alt="2026-12-26-210216_hyprshot" src="https://github.com/user-attachments/assets/8779754d-b6da-4fe1-b12f-ba09883aec7f" /><br><br><br>
 
 
-<img width="1920" height="1036" alt="2026-12-26-210325_hyprshot" src="https://github.com/user-attachments/assets/6391108a-a542-4311-8976-5f6a77f511b7" />
