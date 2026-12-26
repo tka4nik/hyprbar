@@ -14,9 +14,10 @@ spacing = 6            # between widgets
 # Remove this section to turn it off.
 [island]
 time_format = "%a %d %b  %H:%M"
-waveform = "both"      # "both", "left" or "right" of the time
+waveform = "both"      # "both", "left", "right" or "off" of the time
 bars = 9               # per side
 silence_delay = 2      # seconds of silence before the waveform goes away
+fps = 60               # frames per second; lower = less CPU, choppier
 
 # Options per widget, in a section named [widgets.<name>].
 

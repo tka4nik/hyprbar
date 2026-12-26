@@ -70,7 +70,12 @@ class Island(WaylandWindow):
         self._silence_id = 0
         self._flat = True
         self._open = Spring(0, speed=14)
-        sides = ("left", "right") if island.waveform == "both" else (island.waveform,)
+        if island.waveform == "both":
+            sides = ("left", "right")
+        elif island.waveform in ("left", "right"):
+            sides = (island.waveform,)
+        else:  # "off": just the time, no waveform and no cava
+            sides = ()
         self._waves = {side: Waveform(island.bars, side) for side in sides}
 
         time = DateTime(name="island-time", formatters=island.time_format)
@@ -98,12 +103,16 @@ class Island(WaylandWindow):
             all_visible=True,
             child=stage,
         )
-        self._animator = Animator(self, self._on_frame)
+        self._animator = Animator(self, self._on_frame, fps=island.fps)
         self._pill.connect("size-allocate", self._on_pill_resized)
         bar.connect("size-allocate", self._on_bar_resized)
 
-        self._spectrum = Spectrum(island.bars, island.audio_source)
-        self._spectrum.connect("frame", self._on_sound)
+        if sides:
+            spectrum = Spectrum(island.bars, island.audio_source, island.fps)
+            spectrum.connect("frame", self._on_sound)
+        else:
+            spectrum = None
+        self._spectrum = spectrum
 
     def _on_bar_resized(self, _, allocation) -> None:
         # The compositor places this window below the bar; pull it up onto it.

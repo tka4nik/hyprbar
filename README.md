@@ -45,10 +45,11 @@ the bar, with a waveform while sound is playing (needs `cava`, `pactl` and `pw-d
 | `[island]` option | Meaning |
 |---|---|
 | `time_format` | A strftime format |
-| `waveform` | `"both"`, `"left"` or `"right"` of the time |
+| `waveform` | `"both"`, `"left"`, `"right"` of the time, or `"off"` to show only the time |
 | `bars` | Number of bars per side |
 | `silence_delay` | Seconds of silence before the waveform goes away |
 | `audio_source` | cava's source. `"auto"` follows the default output |
+| `fps` | Waveform frames per second. Lower saves CPU but is choppier |
 
 | Widget | Options |
 |---|---|

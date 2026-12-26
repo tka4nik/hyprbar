@@ -19,7 +19,7 @@ from hyprbar.process import StreamProcess
 CAVA_CONFIG = """
 [general]
 bars = {bars}
-framerate = 60
+framerate = {fps}
 [input]
 method = pulse
 source = {source}
@@ -55,7 +55,7 @@ class Spectrum(Service):
     @Signal
     def frame(self, left: object, right: object) -> None: ...
 
-    def __init__(self, bars: int, source: str = "auto"):
+    def __init__(self, bars: int, source: str = "auto", fps: int = 60):
         super().__init__()
         self._bars = bars
         self._cava: StreamProcess | None = None
@@ -64,7 +64,9 @@ class Spectrum(Service):
         self._check_id = 0
         self._stop_id = 0
         self._config = Path(GLib.get_user_runtime_dir(), f"hyprbar-cava-{bars}.ini")
-        self._config.write_text(CAVA_CONFIG.format(bars=bars * 2, source=source))
+        self._config.write_text(
+            CAVA_CONFIG.format(bars=bars * 2, source=source, fps=fps)
+        )
 
         if not GLib.find_program_in_path("cava"):
             logger.warning("[spectrum] cava isn't installed: no waveform")

@@ -38,24 +38,43 @@ class Spring:
 
 
 class Animator:
-    """Calls `step(dt)` on every frame until it returns False, then sleeps."""
+    """Calls `step(dt)` on a schedule until it returns False, then sleeps.
 
-    def __init__(self, widget: Gtk.Widget, step: Callable[[float], bool]):
+    Without `fps` it steps once per frame-clock tick, which is smooth but wakes
+    the process on every screen refresh. With `fps` it steps at most that often,
+    on a timer that lets the process sleep in between, so a lower fps also saves
+    CPU. A continuously running widget (the waveform) should pass `fps`.
+    """
+
+    def __init__(self, widget: Gtk.Widget, step: Callable[[float], bool], fps: int | None = None):
         self._widget = widget
         self._step = step
-        self._tick_id = 0
+        self._fps = fps
+        self._source_id = 0
         self._last = 0
 
     def wake(self) -> None:
-        if not self._tick_id:
-            self._last = 0
-            self._tick_id = self._widget.add_tick_callback(self._on_tick)
+        if self._source_id:
+            return
+        self._last = 0
+        self._source_id = (
+            GLib.timeout_add(round(1000 / self._fps), self._on_timeout)
+            if self._fps
+            else self._widget.add_tick_callback(self._on_tick)
+        )
 
-    def _on_tick(self, _widget, clock) -> bool:
-        now = clock.get_frame_time()  # microseconds
-        dt = min((now - self._last) / 1e6, 0.05) if self._last else 1 / 60
+    def _frame(self, now: int) -> bool:
+        """Advance by the time since the previous step. `now` is microseconds."""
+        nominal = 1 / (self._fps or 60)
+        dt = min((now - self._last) / 1e6, 0.1) if self._last else nominal
         self._last = now
         if self._step(dt):
             return GLib.SOURCE_CONTINUE
-        self._tick_id = 0
+        self._source_id = 0
         return GLib.SOURCE_REMOVE
+
+    def _on_timeout(self) -> bool:
+        return self._frame(GLib.get_monotonic_time())
+
+    def _on_tick(self, _widget, clock) -> bool:
+        return self._frame(clock.get_frame_time())

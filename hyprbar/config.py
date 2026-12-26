@@ -58,6 +58,7 @@ class IslandConfig:
     bars: int = 9
     silence_delay: float = 2
     audio_source: str = "auto"
+    fps: int = 60
 
     def __post_init__(self):
         for option in ("time_format", "audio_source"):
@@ -67,8 +68,8 @@ class IslandConfig:
                 f"[island] {option} must be a line of text",
             )
         _require(
-            self.waveform in ("both", "left", "right"),
-            '[island] waveform must be "both", "left" or "right"',
+            self.waveform in ("both", "left", "right", "off"),
+            '[island] waveform must be "both", "left", "right" or "off"',
         )
         _require(
             _is_int(self.bars) and 1 <= self.bars <= 64,
@@ -78,6 +79,10 @@ class IslandConfig:
             (_is_int(self.silence_delay) or isinstance(self.silence_delay, float))
             and 0 <= self.silence_delay <= 3600,
             "[island] silence_delay must be a number of seconds",
+        )
+        _require(
+            _is_int(self.fps) and 1 <= self.fps <= 120,
+            "[island] fps must be a whole number from 1 to 120",
         )
 
 
