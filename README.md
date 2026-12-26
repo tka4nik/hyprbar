@@ -43,8 +43,7 @@ python3 -m venv --system-site-packages .venv   # uses Fedora's PyGObject
 <img width="1920" height="1080" alt="2026-12-26-210518_hyprshot" src="https://github.com/user-attachments/assets/877f18bc-05e3-49df-83ab-b208a1713f03" /><br><br><br>
 
 
-<img width="1652" height="101" alt="2026-12-26-032148_hyprshot" src="https://github.com/user-attachments/assets/5da62684-f632-4e1d-bd90-4e231ab43d15" />
+<img width="1920" height="1036" alt="2026-12-26-210216_hyprshot" src="https://github.com/user-attachments/assets/8779754d-b6da-4fe1-b12f-ba09883aec7f" /><br><br><br>
 
-<img width="1920" height="1036" alt="2026-12-26-210216_hyprshot" src="https://github.com/user-attachments/assets/8779754d-b6da-4fe1-b12f-ba09883aec7f" />
 
 <img width="1920" height="1036" alt="2026-12-26-210325_hyprshot" src="https://github.com/user-attachments/assets/6391108a-a542-4311-8976-5f6a77f511b7" />
